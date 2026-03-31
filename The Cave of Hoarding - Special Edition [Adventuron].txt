@@ -1,0 +1,1812 @@
+﻿start_at                 = car_park
+loading_screen           = loadingscreen
+
+game_information {
+   game_name                    = The Cave of Hoarding
+   game_shortname               = Hoarding
+   written_by                   = Dee Cooke
+   uuid                         = d7bfd8aa-b67e-4e1e-bdcc-decbf02d101e
+   year_of_original             = 2019
+   year_of_release              = 2020
+   copyright_message            = © Dee Cooke 2019-2020
+   short_synopsis               = Stash the treasure and report back
+   game_version                 = 0.2.0   
+}
+
+game_settings {
+   enable_standard_all_behaviour = false
+}
+
+on_startup {   
+   : print "^c^<THE CAVE OF HOARDING<4>>\n<A game by Dee Cooke \nCreated for the Adventuron CaveJam 2019<3>>" ;
+   : press_any_key ;
+   : clear_screen;
+   : print "Saturday 24th August, 1980" ;
+   : press_any_key ;
+   : clear_screen;
+   : print "You were quite excited about taking this chauffeuring job, but you're starting to regret it now." ;
+   : print "As you drive up to the small village, you risk a quick glance at your client, Mandy. Mandy clearly doesn't like you very much, and so this journey hasn't been particularly pleasant." ;
+   : press_any_key ;
+   : clear_screen;
+   : print "You pull into a small car park at the end of the village road. Mandy sighs wearily. 'Finally.'" ;
+   : print "You both get out of the car, and she looks at you distastefully. 'Now, remember what we're here to do. Lo Kingdom doesn't have a lot of patience for mistakes.'" ;
+   : press_any_key ;
+   : clear_screen;
+   : print "You gulp silently. Lo Kingdom is Mandy's boss - a shady character who you suspect is some kind of gangster. You've met him once, and that was enough. You wouldn't have taken the job if you'd known all of this before, but it's too late now." ;
+   : press_any_key ;
+   : clear_screen;
+   : print "'Mr Kingdom wants us to hide this treasure somewhere safe,' Mandy reminds you. 'I've identified a nearby cave that should be suitable. Mr Kingdom will meet us back here at the car when we've finished the job.'" ;
+   : print "You sigh. 'All right. Let's get on with it then.'" ;
+   : press_any_key ;
+   : clear_screen;
+   : print "Mandy narrows her eyes at you. 'Stay focused on the task.' She shoves a heavy rucksack into your arms. 'Carry this for me.'" ;
+   : print "She lights a cigarette and hurries off towards the road. You follow her, wincing at the heavy load on your back. Hopefully this will be as straightforward as it sounds." ;
+   : press_any_key ;
+   : clear_screen;
+   : print "<Your mission in this game is to stash<3>> <Lo Kingdom's hoard of treasure<4>> <safely in the cave and then return to meet him at the<3>> <car park<4>>. <This shouldn't take too long, should it?<3>>" ;
+   : print "<Type<3>> <HELP<4>> <during the game for a list of useful commands.<3>>" ;
+   : press_any_key ;
+   : clear_screen;   
+}
+
+locations {   
+   car_park : location "You are in the car park where you parked earlier." ;   
+   road_5 : location "You are on the village road. To the east is the car park. A path leads north into the woods." ;   
+   lakeside : location "You are by the side of a beautiful lake. For a second, an eerie presence comes over you! You shiver. You don't think you should hang about here." ;   
+   outside_cave : location "You are standing outside the cave that Mandy was talking about. Eastwards leads into the cave. The path continues to the north." ;   
+   inside_cave : location "You are inside the cave." ;   
+   cave_hall : location "You are in a small corridor that has formed in the cave system. The cave you came in through lies to the south. To the north is another cave." ;   
+   path_9 : location "You are on the path that winds through the woods. There is a wishing well here." ;   
+   forest : location "You find yourself in a dense forest. You're glad that the rest of the woods aren't as overgrown as this." ;   
+   treasure_room : location "You are in a small cave. You doubt anyone would be able to find this place unless they were looking for it." ;   
+}
+
+connections {
+   from, direction, to = [
+      car_park, west, road_5,
+      road_5, north, lakeside, 
+      lakeside, north, outside_cave,
+      outside_cave, east, inside_cave, 
+      outside_cave, north, path_9, 
+      inside_cave, north, cave_hall,
+      path_9, north, forest, 
+      cave_hall, north, treasure_room,
+   ]   
+}
+
+objects {   
+   torch : object "a large electric torch" start_at = "inventory" ;   
+   treasure : object "the shiniest treasure you have ever seen" start_at = "inventory"  ;   
+   cigarettes : object "a pack of cigarettes" ;   
+   pickaxe : object "a pickaxe" start_at = "forest"  ;   
+   cough_sweets : object "a pack of cough sweets" ;   
+   bucket : object "an empty bucket" start_at = "cave_hall" ;   
+   water_bucket : object "a bucket of water" ;   
+   oversized_coin : object "a novelty oversized coin" start_at = "inside_cave" ;   
+   rucksack : object "Mandy's rucksack" start_at = "inventory" ;   
+   your_car : scenery "your car" start_at = "car_park" ;   
+   warning_sign : scenery "an ominous-looking sign" start_at = "road_5" ;   
+   unstable_wall : scenery "an unstable part of the wall" ;   
+   glovebox : scenery "the glovebox of your car" ;   
+   controls : scenery "the controls of your car" ;   
+   wishing_well : scenery "a wishing well" start_at = "path_9" ;   
+   explorer : scenery "an explorer" start_at = "forest" ;   
+}
+
+on_command {   
+   : match "examine torch;examine flashlight"  {
+      : if (is_present "torch") {
+         : print "A large, good quality electric torch." ;
+         : done ;
+      }
+   }
+   : match "examine treasure"  {
+      : if (is_present "treasure") {
+         : print "This really is the shiniest treasure you have ever seen. However, it reminds you of your task, making you feel uncomfortable." ;
+      }
+      : if (is_carried "treasure") {
+         : print "It's also really heavy!" ;
+      }
+      : done ;
+   }
+   : match "examine cigarettes"  {
+      : if (is_present "cigarettes") {
+         : print "Mandy's pack of French cigarettes." ;
+         : done ;
+      }
+   }
+   : match "examine pickaxe"  {
+      : if (is_present "pickaxe") {
+         : print "A heavy-looking pickaxe." ;
+         : done ;
+      }
+   }
+   : match "examine cough;examine sweets"  {
+      : if (is_present "cough_sweets") {
+         : print "A roll of cough sweets, still almost full." ;
+         : done ;
+      }
+   }
+   : match "examine bucket"  {
+      : if (is_present "bucket") {
+         : print "It's empty." ;
+         : done ;
+      }
+   }
+   : match "examine bucket;examine water"  {
+      : if (is_present "water_bucket") {
+         : print "A bucket of water from the well." ;
+         : done ;
+      }
+   }
+   : match "examine oversized;examine coin;examine novelty;examine oversizedcoin;examine noveltyoversizedcoin"  {
+      : if (is_present "oversized_coin") {
+         : print "A cheap-looking shiny plastic oversized coin. It's almost as wide as your face!" ;
+         : done ;
+      }
+   }
+   : match "examine rucksack"  {
+      : if (is_present "rucksack") {
+         : print "The rucksack Mandy gave you to carry." ;
+         : done ;
+      }
+   }
+   : match "examine car"  {
+      : if (is_present "your_car" && !are_coughsweets_taken && !is_car_unlocked) {
+         : print "You unlock your car and open the door. You can see the controls on the driver's side and the glovebox on the passenger side." ;
+         : set_true "is_car_unlocked" ;
+         : create "glovebox" ;
+         : create "controls" ;
+         : press_any_key ;
+         : redescribe;
+         : done ;
+      }
+   }
+   : match "examine car"  {
+      : if (is_present "your_car" && is_car_unlocked) {
+         : print "You can see the controls on the driver's side and the glovebox on the passenger side." ;
+         : done ;
+      }
+   }
+   : match "examine car"  {
+      : if (is_present "your_car" && are_coughsweets_taken && !is_present "glovebox") {
+         : print "It's your car. You don't need anything else from it just now." ;
+         : done ;
+      }
+   }
+   : match "examine warning;examine sign;read warning;read sign"  {
+      : if (is_present "warning_sign") {
+         : print "In large, scary letters, it says: 'BEWARE OF THE TROLL.'" ;
+         : done ;
+      }
+   }
+   : match "examine unstable;examine wall"  {
+      : if (is_present "unstable_wall") {
+         : print "The wall in this section of the cave looks very unstable." ;
+         : done ;
+      }
+   }
+   : match "examine glovebox"  {
+      : if (is_present "glovebox" && !are_coughsweets_taken && !has_stashed_coin) {
+         : print "It's the glovebox of your car. It's quite roomy. There's a roll of cough sweets inside." ;
+         : set_true "is_glovebox_examined" ;
+         : create "cough_sweets" ;
+         : press_any_key ;
+         : redescribe;
+         : done ;
+      }
+   }
+   : match "examine glovebox"  {
+      : if (is_present "glovebox" && are_coughsweets_taken && !has_stashed_coin) {
+         : print "It's the glovebox of your car. It's quite roomy." ;
+         : done ;
+      }
+   }
+   : match "examine glovebox"  {
+      : if (is_present "glovebox" && !are_coughsweets_taken && has_stashed_coin) {
+         : print "It's the glovebox of your car. It's quite roomy. There's a roll of cough sweets and an oversized coin inside." ;
+         : set_true "is_glovebox_examined" ;
+         : create "cough_sweets" ;
+         : press_any_key ;
+         : redescribe;
+         : done ;
+      }
+   }
+   : match "examine glovebox"  {
+      : if (is_present "glovebox" && are_coughsweets_taken && has_stashed_coin) {
+         : print "It's the glovebox of your car. It's quite roomy. There's an oversized coin inside." ;
+         : done ;
+      }
+   }
+   : match "examine controls"  {
+      : if (is_present "controls") {
+         : print "The controls of your car." ;
+         : done ;
+      }
+   }
+   : match "examine lake"  {
+      : if (is_at "lakeside") {
+         : print "The lake is absolutely beautiful." ;
+         : done ;
+      }
+   }
+   : match "examine wishing;examine well"  {
+      : if (is_present "wishing_well") {
+         : print "A good old-fashioned wishing well. You can think of a lot of wishes you'd like to make!" ;
+         : done ;
+      }
+   }
+   : match "examine wishing;examine well;use wishing;use well"  {
+      : if (is_present "wishing_well") {
+         : if (is_coin_in_well || is_treasure_in_well) {
+            : print "A deep, strange voice emanates from somewhere. 'USE THIS WELL AT YOUR OWN RISK! BE VERY, VERY CAREFUL WHAT YOU WISH FOR.'" ;
+            : print "'WISH WELL IF YOU WILL, BUT BE WARNED.'" ;
+            : done ;
+         }
+      }
+   }
+   : match "examine explorer;talk explorer;say hello"  {
+      : if (is_present "explorer" && !is_explorer_better) {
+         : print "The explorer looks utterly miserable. He has a really nasty hacking cough." ;
+         : done ;
+      }
+   }
+   : match "examine explorer;talk explorer;say hello"  {
+      : if (is_present "explorer" && is_explorer_better) {
+         : print "The explorer looks a lot better since you gave him the cough sweets. He gives you a cheery hello as you approach." ;
+         : done ;
+      }
+   }
+   : match "enter well;enter wishing"  {
+      : if (is_present "wishing_well") {
+         : print "You don't want to climb down there!" ;
+         : done ;
+      }
+   }
+  : match "get novelty;get oversized;get oversizedcoin;get noveltyoversizedcoin"  {
+      : if (is_beside "oversized_coin") {
+         : get "oversized_coin" ;
+         : done ;
+      }
+   }
+    : match "drop novelty;drop oversized;drop oversizedcoin;drop noveltyoversizedcoin" {
+      : if (is_carried "oversized_coin") {
+         : drop "oversized_coin" ;
+         : done ;
+      }
+   }
+   : match "drop torch;drop flashlight"  {
+      : if (is_carried "torch") {
+         : print "That's not a very good idea - you'll probably need it." ;
+         : done ;
+      }
+   }
+   : match "drop cigarettes"  {
+      : if (is_carried "cigarettes" && !is_mandy_dead) {
+         : print "You'd better not. Mandy will probably want another at some point." ;
+         : done ;
+      }
+   }
+   : match "drop cigarettes"  {
+      : if (is_carried "cigarettes" && is_mandy_dead) {
+         : print "You think you'll hang onto these. You've not thought of anything else to give your dad for his birthday." ;
+         : done ;
+      }
+   }
+   : match "use cigarettes;use cigarette;smoke cigarettes;smoke cigarette"  {
+      : if (is_present "cigarettes") {
+         : print "You don't smoke." ;
+         : done ;
+      }
+   }
+   : match "open rucksack"  {
+      : if (is_present "rucksack" && !is_mandy_dead && !is_mandy_saved && !has_mandy_been_caught) {
+         : if (!is_at "outside_cave" || !is_path_on_fire) {
+            : print "You'd better not open it while Mandy can see you." ;
+            : done ;
+         }
+      }
+   }
+   : match "open rucksack"  {
+      : if (is_present "rucksack" && !is_mandy_dead && !is_mandy_saved && !has_mandy_been_caught) {
+         : if (is_at "outside_cave" && is_path_on_fire) {
+            : print "Taking advantage of the fact that Mandy is distracted by the fire, you quickly rifle through the rucksack. There doesn't seem to be anything useful in there." ;
+            : done ;
+         }
+      }
+   }
+   : match "open rucksack"  {
+      : if (is_present "rucksack" && !is_mandy_dead && !is_mandy_saved && has_mandy_been_caught) {
+         : print "There's no time to go rifling through that just now!" ;
+         : done ;
+      }
+   }
+   : match "open rucksack"  {
+      : if (is_present "rucksack" && !is_mandy_dead && is_mandy_saved) {
+         : print "You open the rucksack, but there's nothing useful inside. 'Oh, just toss it,' says Mandy. 'I don't really need any of that stuff.'" ;
+         : print "You toss the rucksack away." ;
+         : destroy "rucksack" ;
+         : done ;
+      }
+   }
+   : match "open rucksack"  {
+      : if (is_present "rucksack" && is_mandy_dead) {
+         : print "You don't feel right about going through Mandy's stuff just yet." ;
+         : done ;
+      }
+   }
+   : match "drop rucksack"  {
+      : if (is_carried "rucksack" && is_at "outside_cave" && !is_mandy_dead && !is_mandy_saved && is_path_on_fire) {
+         : print "You take advantage of the fact that Mandy is distracted by the fire and discreetly get rid of the heavy rucksack you've been lugging around." ;
+         : destroy "rucksack" ;
+         : done ;
+      }
+   }
+   : match "drop rucksack"  {
+      : if (is_carried "rucksack" && !is_mandy_dead && !is_mandy_saved && !has_mandy_been_caught) {
+         : print "You can't get rid of it while Mandy can see you." ;
+         : done ;
+      }
+   }
+   : match "drop rucksack;throw rucksack"  {
+      : if (is_carried "rucksack" && !is_mandy_dead && !is_mandy_saved && has_mandy_been_caught && !is_mandy_saveable) {
+         : print "There's no point in doing that now." ;
+         : done ;
+      }
+   }
+   : match "drop rucksack;throw rucksack"  {
+      : if (is_carried "rucksack" && !is_mandy_dead && is_mandy_saved) {
+         : print "Yeah, just toss it,' says Mandy. 'I don't really need any of that stuff.'" ;
+         : print "You toss the rucksack away." ;
+         : destroy "rucksack" ;
+         : done ;
+      }
+   }
+   : match "drop rucksack;throw rucksack"  {
+      : if (is_carried "rucksack" && is_mandy_dead && !is_carried "cigarettes") {
+         : print "You don't feel right about dumping Mandy's stuff just yet." ;
+         : done ;
+      }
+   }
+   : match "drop rucksack;throw rucksack"  {
+      : if (is_carried "rucksack" && is_mandy_dead && is_carried "cigarettes") {
+         : print "You toss the rucksack away." ;
+         : destroy "rucksack" ;
+         : done ;
+      }
+   }
+   : match "throw rucksack"  {
+      : if (is_carried "rucksack" && !is_mandy_dead && !is_mandy_saved && !has_mandy_been_caught) {
+         : print "You don't think Mandy would appreciate that - she told you to look after the rucksack." ;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && is_mandy_dead && !is_at "inside_cave" && !is_at "cave_hall" && !is_at "treasure_room") {
+         : print "You don't think it would be a very good hiding place for it out here in the open." ;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && is_mandy_dead && is_at "inside_cave") {
+         : print "This bit of the cave by the door is still slightly too exposed for a hiding place. You should probably poke around a bit." ;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && is_mandy_dead && is_at "cave_hall") {
+         : print "There's not really any room to stash the treasure here." ;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && is_mandy_dead && is_at "treasure_room") {
+         : print "You carefully pile the shiny treasure up against the wall, and take a Polaroid of the hoard to prove it was delivered. Time to get back to the car and meet with the boss to confirm the mission was successful. Well, except for the small matter of Mandy not making it." ;
+         : drop "treasure" ;
+         : set_graphic graphic = "treasure_room_2"  target = "treasure_room" ;
+         : set_graphic graphic = "outsidecave2"  target = "outside_cave" ;
+         : set_true "is_path_on_fire" ;
+         : press_any_key ;
+         : redescribe;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && !is_mandy_dead && !is_mandy_saved && !is_at "inside_cave" && !is_at "cave_hall" && !is_at "treasure_room") {
+         : print "Mandy looks at you scornfully. 'Don't be ridiculous. We can't leave it out here in the open.'" ;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && !is_mandy_dead && !is_mandy_saved && is_at "inside_cave") {
+         : print "Mandy rolls her eyes. 'No, come on, think. This bit of the cave by the door is still too exposed for a hiding place. We need to poke around a bit.'" ;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && !is_mandy_dead && !is_mandy_saved && is_at "cave_hall") {
+         : print "Mandy looks impatient. 'Oh, come on! There's no room to stash the treasure here.'" ;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && !is_mandy_dead && !is_mandy_saved && is_at "treasure_room") {
+         : print "Mandy looks the room up and down critically, and finally nods in approval. You carefully pile the shiny treasure up against the wall. Mandy takes a Polaroid of the hoard to prove it was delivered. Time to get back to the car and meet with the boss to confirm the mission was successful." ;
+         : drop "treasure" ;
+         : set_graphic graphic = "treasure_room_2"  target = "treasure_room" ;
+         : set_graphic graphic = "outsidecave2"  target = "outside_cave" ;
+         : set_true "is_path_on_fire" ;
+         : press_any_key ;
+         : redescribe;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && !is_mandy_dead && is_mandy_saved && !is_at "inside_cave" && !is_at "cave_hall" && !is_at "treasure_room") {
+         : print "Mandy shakes her head. 'No, we can't leave it out here in the open. Let's find somewhere more hidden.'" ;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && !is_mandy_dead && is_mandy_saved && is_at "inside_cave") {
+         : print "Mandy looks concerned. 'I'm just worried that this bit of the cave by the door is still too exposed for a hiding place. Don't you think? Maybe we should poke around a bit.'" ;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && !is_mandy_dead && is_mandy_saved && is_at "cave_hall") {
+         : print "Mandy looks around for a minute. 'I'm not sure,' she says hesitantly. 'I don't think there's much room in here.'" ;
+         : done ;
+      }
+   }
+   : match "drop treasure;stash treasure;hide treasure"  {
+      : if (is_carried "treasure" && !is_mandy_dead && is_mandy_saved && is_at "treasure_room") {
+         : print "Mandy looks around the room , and beams broadly. 'Yes! This is the spot!" ;
+         : print "You carefully pile the shiny treasure up against the wall. Mandy takes a Polaroid of the hoard to prove it was delivered. Time to get back to the car and meet with the boss to confirm the mission was successful." ;
+         : drop "treasure" ;
+         : set_graphic graphic = "treasure_room_2"  target = "treasure_room" ;
+         : set_graphic graphic = "outsidecave2"  target = "outside_cave" ;
+         : set_true "is_path_on_fire" ;
+         : press_any_key ;
+         : redescribe;
+         : done ;
+      }
+   }
+   : match "shine torch;poke around;examine cave"  {
+      : if (is_at "inside_cave" && has_not_created "unstable_wall") {
+         : print "There's something strange about the wall here. Maybe you should take a closer look." ;
+         : done ;
+      }
+   }
+   : match "shine torch;poke around;examine cave"  {
+      : if (is_at "inside_cave" && !has_not_created "unstable_wall") {
+         : print "You think you've seen all there is to see here." ;
+         : done ;
+      }
+   }
+   : match "examine wall"  {
+      : if (is_at "inside_cave" && has_not_created "unstable_wall") {
+         : create "unstable_wall" ;
+         : print "You realise that a section of wall at the back of the cave is a bit unstable." ;
+         : press_any_key ;
+         : redescribe;
+         : done ;
+      }
+   }
+   : match "destroy wall;push wall;pull wall;punch wall;punch unstable;kick wall;kick unstable;break wall;break unstable;smash wall;smash unstable"  {
+      : if (is_present "unstable_wall" && !is_carried "pickaxe") {
+         : print "The wall wobbles but stands firm." ;
+         : done ;
+      }
+   }
+   : match "destroy wall;push wall;pull wall;punch wall;punch unstable;kick wall;kick unstable;break wall;break unstable;smash wall;smash unstable;use pickaxe;throw pickaxe"  {
+      : if (is_present "unstable_wall" && is_carried "pickaxe") {
+         : print "You smash the pickaxe into the wall and it collapses before your eyes, revealing a path to the north!" ;
+         : destroy "unstable_wall" ;
+         : set_true "is_wall_unblocked" ;
+         : press_any_key ;
+         : redescribe;
+         : done ;
+      }
+   }
+   : match "destroy wall;push wall;pull wall;punch wall;punch unstable;kick wall;kick unstable;break wall;break unstable;smash wall;smash unstable"  {
+      : if (is_at "inside_cave" && !is_present "unstable_wall" && !is_carried "pickaxe") {
+         : print "There's no point in trying to smash up random bits of the cave. You should have a look around." ;
+         : done ;
+      }
+   }
+      : match "destroy wall;push wall;pull wall;punch wall;punch unstable;kick wall;kick unstable;break wall;break unstable;smash wall;smash unstable;use pickaxe;throw pickaxe"  {
+      : if (is_at "inside_cave" && !is_present "unstable_wall" && is_carried "pickaxe") {
+         : print "There's no point in trying to smash up random bits of the cave. You should have a look around." ;
+         : done ;
+      }
+   }
+   : match "get pickaxe;steal pickaxe;borrow pickaxe"  {
+      : if (is_at "forest" && is_present "pickaxe" && !is_carried "pickaxe" && !is_explorer_better) {
+         : print "'Oi!' says the explorer grumpily between coughing fits. 'What do you think you're doing? Get your own pickaxe.'" ;
+         : done ;
+      }
+   }
+   : match "get pickaxe;steal pickaxe;borrow pickaxe"  {
+      : if (is_at "forest" && is_present "pickaxe" && !is_carried "pickaxe" && is_explorer_better) {
+         : print "The explorer smiles at you. 'Feel free to borrow it for as long as you need.'" ;
+         : get "pickaxe" ;
+         : set_false "is_pickaxe_returned" ;
+         : done ;
+      }
+   }
+   : match "buy pickaxe"  {
+      : if (is_at "forest" && is_carried "oversized_coin" && !is_explorer_better && !is_carried "pickaxe") {
+         : print "The explorer shakes his head crossly. 'It's not for sale.'" ;
+         : done ;
+      }
+   }
+   : match "buy pickaxe"  {
+      : if (is_at "forest" && is_carried "oversized_coin" && is_explorer_better && !is_carried "pickaxe") {
+         : print "The explorer shakes his head. 'You can just borrow it for a while - I don't need payment.'" ;
+         : done ;
+      }
+   }
+   : match "give cough;give sweets"  {
+      : if (is_present "explorer" && !is_explorer_better) {
+         : print "The explorer looks at you in surprise, and takes the cough sweets gratefully. 'Thanks,' he says, popping one into his mouth. 'I owe you one.'" ;
+         : destroy "cough_sweets" ;
+         : set_true "is_explorer_better" ;
+         : done ;
+      }
+   }
+   : match "get cough;get sweets"  {
+      : if (is_present "cough_sweets" && !is_carried "cough_sweets") {
+         : set_true "are_coughsweets_taken" ;
+         : get "cough_sweets" ;
+         : done ;
+      }
+   }
+   : match "drop pickaxe;give pickaxe"  {
+      : if (is_at "forest" && is_carried "pickaxe") {
+         : print "The explorer nods at you. 'Thanks for bringing it back!'" ;
+         : drop "pickaxe" ;
+         : set_true "is_pickaxe_returned" ;
+         : done ;
+      }
+   }
+   : match "use bucket;use well;use wishing;get water;fill bucket"  {
+      : if (is_present "wishing_well" && is_carried "bucket" && is_path_on_fire) {
+         : print "You carefully lower the bucket into the well on the rope provided. Success! It comes up full of water." ;
+         : press_any_key ;
+         : clear_screen;
+         : print_graphic "path_9" ;
+         : print "Unfortunately, as you lug the bucket of water out of the well, you clumsily drop your torch into the bucket. Cross with yourself, you throw the now-useless torch into the woods." ;
+         : destroy "bucket" ;
+         : create "water_bucket" target = "inventory"  ;
+         : destroy "torch" ;
+         : press_any_key ;
+         : redescribe;
+         : done ;
+      }
+   }
+   : match "use bucket;use well;use wishing;get water;fill bucket"  {
+      : if (is_carried "bucket" && is_present "wishing_well" && !is_path_on_fire) {
+         : print "You have no need for water right now." ;
+         : done ;
+      }
+   }
+   : match "use bucket;use water;throw bucket;throw water"  {
+      : if (is_at "outside_cave" && is_carried "water_bucket" && is_path_on_fire) {
+         : print "You throw the water over the fire, quelling the flames." ;
+         : destroy "water_bucket" ;
+         : set_false "is_path_on_fire" ;
+         : set_graphic graphic = "outside_cave"  target = "outside_cave" ;
+         : press_any_key ;
+         : redescribe;
+         : done ;
+      }
+   }
+   : match "give coin;give oversized;give novelty;give oversizedcoin;give noveltyoversizedcoin"  {
+      : if (is_carried "oversized_coin" && is_present "explorer" && !is_explorer_better) {
+         : print "The explorer looks balefully at you. 'Don't bother me.'" ;
+         : done ;
+      }
+   }
+   : match "give coin;give oversized;give novelty;give oversizedcoin;give noveltyoversizedcoin"  {
+      : if (is_carried "oversized_coin" && is_present "explorer" && is_explorer_better) {
+         : print "'Oh, thanks!' says the explorer happily. 'My kids will love it.'" ;
+         : destroy "oversized_coin" ;
+         : done ;
+      }
+   }
+      : match "give cigarettes"  {
+      : if (is_carried "cigarettes" && is_present "explorer" && !is_explorer_better) {
+         : print "The explorer looks balefully at you. 'Don't bother me.'" ;
+         : done ;
+      }
+   }
+   : match "give cigarettes"  {
+      : if (is_carried "cigarettes" && is_present "explorer" && is_explorer_better) {
+         : print "The explorer shakes his head. 'I don't smoke, but thanks.'" ;
+         : done ;
+      }
+   }
+   : match "flip coin;flip oversized;flip novelty;flip oversizedcoin;flip noveltyoversizedcoin;toss coin;toss oversized;toss novelty;toss oversizedcoin;toss noveltyoversizedcoin"  {
+      : if (is_carried "oversized_coin") {
+         : print "You awkwardly flip the giant coin in the air." ;
+         : execute_one_at_random {
+            : print "It comes up heads. The 'head' is a picture of a children's cartoon character wearing a crown." ;
+            : print "It comes up tails. On this side of the coin is printed '10'." ;
+         }
+         : done ;
+      }
+   }
+   : match "use coin;use oversized;use novelty;use oversizedcoin;use noveltyoversizedcoin"  {
+      : if (!is_at "path_9" && is_carried "oversized_coin") {
+         : print "You awkwardly flip the giant coin in the air." ;
+         : execute_one_at_random {
+            : print "It comes up heads. The 'head' is a picture of a children's cartoon character wearing a crown." ;
+            : print "It comes up tails. On this side of the coin is printed '10'." ;
+         }
+         : done ;
+      }
+   }
+   : match "use coin;use oversized;use novelty;use oversizedcoin;use noveltyoversizedcoin;pay coin;pay oversized;pay novelty;pay oversizedcoin;pay noveltyoversizedcoin;throw coin;throw oversized;throw novelty;throw oversizedcoin;throw noveltyoversizedcoin;place coin;place oversized;place novelty;place oversizedcoin;place noveltyoversizedcoin"  {
+      : if (is_carried "oversized_coin" && is_present "wishing_well") {
+         : print "You throw the coin into the wishing well." ;
+         : press_any_key ;
+         : clear_screen;
+         : print_graphic "path_9" ;
+         : print "A deep, strange voice emanates from somewhere. 'USE THIS WELL AT YOUR OWN RISK! BE VERY, VERY CAREFUL WHAT YOU WISH FOR.'" ;
+         : print "'WISH WELL IF YOU WILL, BUT BE WARNED.'" ;
+         : destroy "oversized_coin" ;
+         : set_true "is_coin_in_well" ;
+         : done ;
+      }
+   }
+   : match "wish well;make wish"  {
+      : if (is_present "wishing_well" && is_coin_in_well && !is_treasure_in_well) {
+         : print "The strange voice speaks again. 'ARTIFICIAL COINS? I NEVER USED TO HAVE TO DEAL WITH SUCH CHEAPSKATES.'" ;
+         : print "The voice falls silent. Nothing seems to happen." ;
+         : set_false "is_coin_in_well" ;
+         : press_any_key ;
+         : redescribe;
+         : done ;
+      }
+   }
+   : match "drop sweets;drop cough"  {
+      : if (is_present "glovebox" && is_carried "cough_sweets") {
+         : print "You attempt to put the sweets back in the glovebox, but you accidentally drop them on the ground outside the car." ;
+         : drop "cough_sweets" ;
+         : done ;
+      }
+   }
+   : match "drop coin;drop oversized;drop novelty;drop oversizedcoin;drop noveltyoversizedcoin;use coin;use oversized;use novelty;use oversizedcoin;use noveltyoversizedcoin;store coin;store oversized;store novelty;store oversizedcoin;store noveltyoversizedcoin;stash coin;stash oversized;stash novelty;stash oversizedcoin;stash noveltyoversizedcoin;place coin;place oversized;place novelty;place oversizedcoin;place noveltyoversizedcoin"  {
+      : if (is_present "glovebox" && is_carried "oversized_coin") {
+         : print "You put the oversized coin in the glovebox for safekeeping." ;
+         : destroy "oversized_coin" ;
+         : set_true "has_stashed_coin" ;
+         : done ;
+      }
+   }
+   : match "get coin;get oversized;get novelty;get oversizedcoin;get noveltyoversizedcoin"  {
+      : if (is_present "glovebox" && has_stashed_coin) {
+         : print "You think you'll leave it in the glovebox for now. It was a bit of a pain carrying it around." ;
+         : done ;
+      }
+   }
+   : match "get treasure"  {
+      : if (is_path_on_fire && is_beside "treasure") {
+         : print "You'd better leave the treasure where it is - this is the perfect hiding place for it." ;
+         : done ;
+      }
+   }
+   : match "save mandy;rescue mandy;get mandy;fight troll;throw rucksack;use rucksack"  {
+      : if (is_at "lakeside" && is_mandy_saveable) {
+         : print "You act quickly and swing the heavy rucksack you're carrying. You whack the troll over the head, and manage to rescue Mandy from his clutches! He sinks back into the lake, groaning." ;
+         : set_true "is_mandy_saved" ;
+         : set_false "is_mandy_saveable" ;
+         : print "Mandy clutches your arm weakly. 'You saved me. Thank you so much!'" ;
+         : set_false "is_troll_lurking" ;
+         : done ;
+      }
+   }
+   : match "save mandy;rescue mandy;get mandy;fight troll"  {
+      : if (is_at "lakeside" && has_mandy_been_caught && !is_mandy_saveable && is_it_too_late) {
+         : print "It's too late to save her now!" ;
+         : done ;
+      }
+   }
+   : match "use treasure;pay treasure;throw treasure;place treasure"  {
+      : if (is_present "wishing_well" && !is_mandy_dead && !is_mandy_saved && is_carried "treasure") {
+         : print "Mandy looks at you in horror. 'What do you think you're doing? We're supposed to be hiding that for Mr Kingdom, not frittering it away on wishing wells!' She gives your shoulder a rough shove. 'Stop messing around. We've got a job to do.'" ;
+         : done ;
+      }
+   }
+   : match "use treasure;pay treasure;throw treasure;place treasure"  {
+      : if (is_present "wishing_well" && !is_mandy_dead && is_mandy_saved && is_carried "treasure") {
+         : print "Mandy looks at you in surprise. 'No, please don't do that! We need to hide that in a safe place for Mr Kingdom - he'd kill us if we started spending it on wishing wells!'" ;
+         : done ;
+      }
+   }
+   : match "use treasure;pay treasure;throw treasure;place treasure"  {
+      : if (is_present "wishing_well" && is_mandy_dead && is_carried "treasure") {
+         : print "Feeling inspired all of a sudden, you throw the treasure into the wishing well." ;
+         : press_any_key ;
+         : clear_screen;
+         : print_graphic "path_9" ;
+         : print "A deep, strange voice emanates from somewhere. 'USE THIS WELL AT YOUR OWN RISK! BE VERY, VERY CAREFUL WHAT YOU WISH FOR.'" ;
+         : print "'WISH WELL IF YOU WILL, BUT BE WARNED.'" ;
+         : destroy "treasure" ;
+         : set_true "is_treasure_in_well" ;
+         : set_false "is_coin_in_well" ;
+         : done ;
+      }
+   }
+   : match "use treasure;throw treasure"  {
+      : if (!is_present "wishing_well" && is_present "treasure") {
+         : print "You probably shouldn't mess around with the treasure unless you've got a good reason." ;
+         : done ;
+      }
+   }
+   : match "wish well;make wish"  {
+      : if (is_present "wishing_well" && is_treasure_in_well) {
+         : print "The strange voice speaks again. 'SUCH RICHES! YOU MAY HAVE ANYTHING YOU WISH FOR.'" ;
+         : press_any_key ;
+         : clear_screen;
+         : print_graphic "path_9" ;
+         : print "You think for a moment, then wish you had a better job." ;
+         : press_any_key ;
+         : clear_screen;
+         : print_graphic "path_9" ;
+         : print "A letter appears in your hand, inviting you to Buckingham Palace next week to start your new, secure, salaried job of driving the Royal Family around." ;
+         : press_any_key ;
+         : clear_screen;
+         : print_graphic "path_9" ;
+         : gosub "boss_well" ;
+      }
+   }
+   : match "use sweets;eat sweets"  {
+      : if (is_present "cough_sweets") {
+         : print "You don't have a cough right now." ;   
+         : done ;
+      }
+   }
+   : match "drink water;drink bucket"  {
+      : if (is_present "water_bucket") {
+         : print "You're not thirsty." ;
+         : done ;
+      }
+   }
+   : match "use pickaxe"  {
+      : if (is_present "wishing_well") {
+         : print "You don't really want to go smashing up the well. People might want to use it for wishing." ;
+         : done ;
+      }
+   }
+   : match "use rucksack"  {
+      : if (is_present "rucksack" && !is_mandy_dead && !is_mandy_saved && !has_mandy_been_caught) {
+         : print "Given the weight of the thing, you suppose you could use it as a deadly weapon if necessary, though you're not sure if Mandy would appreciate that." ;
+         : done ;
+      }
+   }
+   : match "use rucksack"  {
+      : if (is_present "rucksack" && !is_mandy_dead && !is_mandy_saveable && has_mandy_been_caught) {
+         : print "You can't do anything with the rucksack now." ;
+         : done ;
+      }
+   }
+   : match "use rucksack"  {
+      : if (is_present "rucksack" && is_mandy_dead) {
+         : print "Given the weight of the thing, you suppose you could use it as a deadly weapon if necessary." ;
+         : done ;
+      }
+   }
+   : match "use rucksack"  {
+      : if (is_present "rucksack" && is_mandy_saved) {
+         : print "Given the weight of the thing, its only obvious use is as a deadly weapon." ;
+         : done ;
+      }
+   }
+   : match "use torch;shine torch"  {
+      : if (is_carried "torch") {
+         : if (is_at "inside_cave" || is_at "cave_hall" || is_at "treasure_room") {
+            : print "You already turned your torch on when you entered the cave." ;
+            : done ;
+         }
+      }
+   }
+   : match "use torch;shine torch"  {
+      : if (is_carried "torch" && is_at "path_9") {
+         : print "You shine your torch down the well, but all you can see are its circular walls, as well as a faint sparkle below that might be water. It must be a pretty deep well." ;
+         : done ;
+      }
+   }
+   : match "use torch;shine torch"  {
+      : if (is_carried "torch") {
+         : if (is_at "car_park" || is_at "road_5" || is_at "lakeside" || is_at "outside_cave" || is_at "forest") {
+            : print "There's no need to use your torch here - you're in broad daylight." ;
+            : done ;
+         }
+      }
+   }
+   : match "drive car;use controls;use car"  {
+      : if (is_present "your_car") {
+         : print "You can't leave yet - you have to finish the job you were given." ;
+         : done ;
+      }
+   }
+   : match "light cigarette"  {
+      : if (is_carried "cigarettes" && is_at "outside_cave" && is_path_on_fire) {
+         : print "It was a funny trick when you were a teenager to light a cigarette from a bonfire or something similar, but you like to think you're a bit more mature now. Besides, you quit smoking a few years ago." ;
+         : done ;
+      }
+      : else {
+         : if (is_carried "cigarettes") {
+         : print "You don't smoke." ;
+         : done ;
+         }
+      }
+   }
+   : match "talk mandy"  {
+      : if (!is_mandy_dead && !is_mandy_saved && !has_mandy_been_caught) {
+         : print "Mandy doesn't seem like she's in the mood for conversation, which is just fine with you." ;
+         : done ;
+      }
+   }
+   : match "talk mandy"  {
+      : if (!is_mandy_dead && is_mandy_saved) {
+         : print "You exchange a few awkward pleasantries with Mandy. She seems to like you more since you saved her from the troll, but it still doesn't seem that you have very much in common." ;
+         : done ;
+      }
+   }
+   : match "talk mandy"  {
+      : if (is_mandy_dead && !is_at "lakeside") {
+         : print "You open your mouth to talk to Mandy, but then remember she's gone." ;
+         : done ;
+      }
+   }
+   : match "talk mandy"  {
+      : if (is_mandy_dead && is_at "lakeside") {
+         : print "You open your mouth to talk to Mandy, but then remember she's gone." ;
+         : print "Strangely, all of a sudden, you're certain you heard her voice - softer and more mournful than usual. You stare out at the lake, and for a moment, you think you see her in the water." ;
+         : print "However, the next second, the lake looks normal again. You blink and shake your head. You must have imagined it." ;
+         : done ;
+      }
+   }
+   : match "talk mandy"  {
+      : if (!is_mandy_dead && !is_mandy_saved && has_mandy_been_caught) {
+         : print "Mandy's a little preoccupied right now!" ;
+         : done ;
+      }
+   }
+}
+
+barriers {   
+   needto_lockcar : block_path {
+      from                   = car_park
+      to                     = road_5
+      block_when_exists      = glovebox
+      show_blocked_exit      = true
+      gosub                  = locking_car
+   }
+   cave_wall : block_path {
+      from                   = inside_cave
+      to                     = cave_hall
+      message                = You think there might be something behind the wall, but you can't get through at the moment.
+      block_when_not         = is_wall_unblocked
+   }
+   fire : block_path {
+      from                   = outside_cave
+      to                     = lakeside
+      message                = The area around the path has caught fire! You can't get past.
+      block_when             = is_path_on_fire
+      show_blocked_exit      = true
+   }
+   darkness : block_path {
+      from                   = outside_cave
+      to                     = inside_cave
+      message                = There's no point going back into the cave - you won't be able to see anything without your torch.
+      block_when_not_carried = torch  
+      show_blocked_exit      = true
+   }   
+}
+
+booleans {
+   
+   are_coughsweets_taken : boolean "false" ;
+   is_glovebox_examined : boolean "false" ;
+   is_car_unlocked : boolean "false" ;
+   is_mandy_dead : boolean "false" ;
+   is_mandy_saved : boolean "false" ;
+   is_it_too_late : boolean "false" ;
+   is_explorer_better : boolean "false" ;
+   is_pickaxe_returned : boolean "false" ;
+   is_wall_unblocked : boolean "false" ;
+   is_path_on_fire : boolean "false" ;
+   is_coin_in_well : boolean "false" ;
+   has_stashed_coin : boolean "false" ;
+   is_mandy_saveable : boolean "false" ;
+   is_troll_lurking : boolean "true" ;
+   is_treasure_in_well : boolean "false" ;
+   has_felt_cowardly : boolean "false" ;
+   has_mandy_been_caught : boolean "false" ;   
+}
+
+subroutines {   
+   locking_car : subroutine {
+      : print "Before you leave, you shut your car door and lock up. You can never be too careful." ;
+      : destroy "glovebox" ;
+      : destroy "controls" ;
+      : set_false "is_car_unlocked" ;
+      : gosub "hide_coughsweets" ;
+      : press_any_key ;
+      : goto "road_5" ;
+      : redescribe;
+   }
+   
+   hide_coughsweets : subroutine {
+      : if (is_glovebox_examined && !are_coughsweets_taken) {
+         : destroy "cough_sweets" ;
+      }
+   }
+   boss_well : subroutine {
+      : print "'I hope this isn't what it looks like, friend.'" ;
+      : print "Your heart freezes, and you turn to find yourself staring into the eyes of Lo Kingdom, who has apparently arrived early. You eye his gun apprehensively." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "path_9" ;
+      : print "'I...I've found a good hiding place,' you offer hopefully." ;
+      : print "'So I can see. Making a tidy little profit from the wishing well, are we?' The boss points his gun at you menacingly. 'Come with me. You and I are going to take a little walk.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "path_9" ;
+      : print "You glance from side to side, panicked, but there's no escape. You've really done it this time." ;
+      : press_any_key ;
+      : print "<Game Over!<2>>" ;
+      : print "<You scored<2>> <0<6>> <out of<2>> <100<6>> <points.<2>>" ;
+      : end_game ;
+   }
+   boss_car_25 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You wisely keep quiet, just wanting to get out of here. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <25<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_30 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You wisely keep quiet, just wanting to get out of here. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <30<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_34 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom looks at you. His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <34<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_35 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You wisely keep quiet, just wanting to get out of here. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <35<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_39 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom looks at you. His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <39<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_40 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You wisely keep quiet, just wanting to get out of here. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <40<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_45 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You wisely keep quiet, just wanting to get out of here. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <45<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_50 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You wisely keep quiet, just wanting to get out of here. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <50<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_54 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom looks at you. His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <54<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_55 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You wisely keep quiet, just wanting to get out of here. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <55<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_55_dead : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.' Lo Kingdom tosses you the payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <55<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_59 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom looks at you. His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <59<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_60 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy moodily, showing him the Polaroid as proof. 'No thanks to the liability over there. Send me a better chauffeur next time.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You wisely keep quiet, just wanting to get out of here. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <60<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_60_dead : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.' Lo Kingdom tosses you the payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <60<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_64 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.'" ;
+      : print "His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <64<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_65 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You nod, not knowing what to say. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <65<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_65_dead : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.' Lo Kingdom tosses you the payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <65<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_69 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <69<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_70 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You nod, not knowing what to say. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <70<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_70_dead : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.' Lo Kingdom tosses you the payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <70<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_74 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom looks at you. His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <74<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_75 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You nod, not knowing what to say. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <75<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_75_dead : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.' Lo Kingdom tosses you the payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <75<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_79 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom looks at you. His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <79<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_80 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You nod, not knowing what to say. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <80<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_80_dead : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.' Lo Kingdom tosses you the payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <80<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_84 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <84<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_85 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You nod, not knowing what to say. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <85<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_85_dead : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.' Lo Kingdom tosses you the payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <85<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_89 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <89<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_90 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You nod, not knowing what to say. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <90<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_90_dead : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to you. 'Is it done?'" ;
+      : print "'Yeah,' you say, showing him the Polaroid as proof. 'Look, I'm sorry, but Mandy didn't make it. There was this troll in the lake, and...'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom waves away your explanation. 'No matter. She was a liability anyway. Here, you might as well have her share as well as your own, seeing as you did the work.' Lo Kingdom tosses you the payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <90<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_94 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom looks at you. His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <94<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_95 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You nod, not knowing what to say. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <95<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_99 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "Lo Kingdom looks at you. His eyes light up suddenly. 'Is that a giant novelty coin you're carrying?'" ;
+      : print "You glance at the oversized coin in your hand. 'Um, yeah?'" ;
+      : print "He grins. 'I've been looking for one of those for ages for my desk. I'll pay you extra for it.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You give Lo Kingdom the oversized coin. He tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <99<6>> <out of<5>> <100<6>> <points.<5>>" ;
+      : end_game ;
+   }
+   boss_car_100 : subroutine {
+      : print "Lo Kingdom is waiting for you by your car. He nods curtly to Mandy. 'Is it done?'" ;
+      : print "'Yeah,' says Mandy in relief, showing him the Polaroid as proof. 'Listen, please give my share of the payment to the chauffeur, plus a tip if you can.' She turns to you gratefully. 'I owe you my life after you saved me from that troll.'" ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "car_park" ;
+      : print "You nod, not knowing what to say. Lo Kingdom tosses you your payment." ;
+      : print "Without hesitation, you get behind the wheel of your car and tear off into the sunset as fast as you can." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "ending_road" ;
+      : print "<Congratulations! You have won the game.<5>>" ;
+      : print "<You scored<5>> <100<6>> <out of<5>> <100<6>> <points. You are the best at adventuring!<5>>" ;
+      : print "<Look out for the sequel, THE CAVE OF PONIES, coming soon.<5>>" ;
+      : end_game ;
+   }
+}
+
+on_describe {   
+   : if (is_at "outside_cave" && !is_carried "cigarettes" && !is_mandy_dead && !is_mandy_saved && !has_mandy_been_caught) {
+      : print "Mandy finishes her cigarette and tosses the stub to the side of the path. She shoves her pack of cigarettes into your hands for you to carry, without even asking." ;
+      : create "cigarettes" target = "inventory" ;
+   }
+   : if (is_at "outside_cave" && !is_carried "cigarettes" && !is_mandy_dead && is_mandy_saved) {
+      : print "Mandy, still shaking from her ordeal with the troll, finishes her cigarette and tosses the stub to the side of the path. She gives you a weak smile and hands you her pack of cigarettes. 'Can you carry these for me?' she asks. 'Feel free to have one yourself if you want.'" ;
+      : create "cigarettes" target = "inventory" ;
+   }
+   : if (is_at "outside_cave" && !is_carried "cigarettes" && has_mandy_been_caught && !is_mandy_saved) {
+      : print "Still in shock from witnessing Mandy's death, you lean against a tree to clear your head. You realise that you are still carrying Mandy's rucksack." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "outside_cave" ;
+      : print "You suppose there might be something useful inside. You go through it, tossing aside junk like newspapers and a broken magnifying glass, and find a spare packet of the French cigarettes Mandy was smoking." ;
+      : press_any_key ;
+      : clear_screen;
+      : print_graphic "outside_cave" ;
+      : print "You feel guilty, but you suppose she won't need them now, so you pocket them - your dad likes French cigarettes, and you haven't bought anything for his birthday present yet. You toss the empty rucksack aside." ;
+      : create "cigarettes" target = "inventory" ;
+      : destroy "rucksack" ;
+      : press_any_key ;
+      : clear_screen;
+      : redescribe;
+   }
+   : if (is_at "forest" && !is_explorer_better) {
+      : print "An explorer is sitting on a log, coughing loudly and looking a bit miserable." ;
+   }
+   : if (is_at "forest" && is_explorer_better) {
+      : print "The explorer is sitting on a log, occasionally coughing but looking a lot better." ;
+   }
+   : if (is_at "outside_cave" && is_path_on_fire) {
+      : print "You are horrified to see that the path back to the lakeside is now aflame and you can't get past!" ;
+   }
+   : if (is_at "outside_cave" && is_mandy_saveable && !has_felt_cowardly) {
+      : print "You feel like a coward for running away when Mandy was caught by the troll. There's no way she can have survived." ;
+      : set_false "is_mandy_saveable" ;
+      : set_true "is_mandy_dead" ;
+      : set_true "is_it_too_late" ;
+      : set_false "is_troll_lurking" ;
+      : set_true "has_felt_cowardly" ;
+   }
+   : if (is_at "road_5" && is_mandy_saveable && !has_felt_cowardly) {
+      : print "You feel like a coward for running away when Mandy was caught by the troll. There's no way she can have survived." ;
+      : set_false "is_mandy_saveable" ;
+      : set_true "is_mandy_dead" ;
+      : set_false "is_troll_lurking" ;
+      : set_true "has_felt_cowardly" ;
+   }
+   : if (is_at "outside_cave" && is_it_too_late && !has_felt_cowardly) {
+      : print "You feel like a coward for running away when Mandy was caught by the troll. There's no way she can have survived." ;
+      : set_false "is_mandy_saveable" ;
+      : set_true "is_mandy_dead" ;
+      : set_true "is_it_too_late" ;
+      : set_false "is_troll_lurking" ;
+      : set_true "has_felt_cowardly" ;
+   }
+   : if (is_at "road_5" && is_it_too_late && !has_felt_cowardly) {
+      : print "You feel like a coward for running away when Mandy was caught by the troll. There's no way she can have survived." ;
+      : set_false "is_mandy_saveable" ;
+      : set_true "is_mandy_dead" ;
+      : set_true "is_it_too_late" ;
+      : set_false "is_troll_lurking" ;
+      : set_true "has_felt_cowardly" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && !is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_30" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && !is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_25" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && !is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_39" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && !is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_34" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && !is_pickaxe_returned && has_stashed_coin && !is_carried "rucksack") {
+      : gosub "boss_car_40" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && !is_pickaxe_returned && has_stashed_coin && is_carried "rucksack") {
+      : gosub "boss_car_35" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_50" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_45" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_59" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_54" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && is_pickaxe_returned && has_stashed_coin && !is_carried "rucksack") {
+      : gosub "boss_car_60" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && !is_mandy_saved && is_pickaxe_returned && has_stashed_coin && is_carried "rucksack") {
+      : gosub "boss_car_55" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && !is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_70" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && !is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_65" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && !is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_79" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && !is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_74" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && !is_pickaxe_returned && has_stashed_coin && !is_carried "rucksack") {
+      : gosub "boss_car_80" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && !is_pickaxe_returned && has_stashed_coin && is_carried "rucksack") {
+      : gosub "boss_car_75" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_90" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_85" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_99" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_94" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && is_pickaxe_returned && has_stashed_coin && !is_carried "rucksack") {
+      : gosub "boss_car_100" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && !is_mandy_dead && is_mandy_saved && is_pickaxe_returned && has_stashed_coin && is_carried "rucksack") {
+      : gosub "boss_car_95" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && !is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_60_dead" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && !is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_55_dead" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && !is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_69" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && !is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_64" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && !is_pickaxe_returned && has_stashed_coin && !is_carried "rucksack") {
+      : gosub "boss_car_70_dead" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && !is_pickaxe_returned && has_stashed_coin && is_carried "rucksack") {
+      : gosub "boss_car_65_dead" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_80_dead" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && is_pickaxe_returned && !has_stashed_coin && !is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_75_dead" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && !is_carried "rucksack") {
+      : gosub "boss_car_89" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && is_pickaxe_returned && !has_stashed_coin && is_carried "oversized_coin" && is_carried "rucksack") {
+      : gosub "boss_car_84" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && is_pickaxe_returned && has_stashed_coin && !is_carried "rucksack") {
+      : gosub "boss_car_90_dead" ;
+   }
+   : if (is_at "car_park" && !is_carried "treasure" && !is_treasure_in_well && is_mandy_dead && is_pickaxe_returned && has_stashed_coin && is_carried "rucksack") {
+      : gosub "boss_car_85_dead" ;
+   }
+   : if (is_at "inside_cave" && has_not_created "unstable_wall") {
+      : print "This is where Mandy was talking about stashing the treasure." ;
+   }   
+}
+
+on_tick {   
+   : if (is_at "lakeside" && is_troll_lurking && !is_mandy_dead) {
+      : if (linger() == 1) {
+         : print "Despite the eerie feeling, the lake is truly beautiful in the summer light. Mandy stops grumbling at you for a minute, and approaches the water, entranced." ;
+         : print "You shift uncomfortably. 'Mandy, I really think we should move along.'" ;
+      }
+      : if (linger() == 2) {
+         : print "All of a sudden, a hideous troll emerges from the water and grabs Mandy in his gnarled hands! She screams in terror. You look on, horrified." ;
+         : set_true "is_mandy_saveable" ;
+         : set_true "has_mandy_been_caught" ;
+               }
+      : if (linger() == 3) {
+         : set_false "is_mandy_saveable" ;
+         : print "You realise in horror that you are too late to save Mandy. The troll has dragged her into the middle of the lake." ;
+         : set_true "is_it_too_late" ;
+               }
+      : if (linger() == 4) {
+         : print "Other than a few bubbles on the surface of the lake, there is no sign of the grisly scene that just occurred." ;
+         : set_false "is_troll_lurking" ;
+         : set_true "is_mandy_dead" ;
+      }
+   }
+}
+
+assets {
+   graphics {  #use Adventuron's import function    
+      #loadingscreen : base64_jpeg "your import here";
+      #car_park : base64_png "your import here";
+      cave_hall : base64_png "your import here";
+      ending_road : base64_png "your import here";
+      inside_cave : base64_png "your import here";
+      outside_cave : base64_png "your import here";
+      path_9 : base64_png "your import here";
+      road_5 : base64_png "your import here";
+      treasure_room : base64_png "your import here";
+      treasure_room_2 : base64_png "your import here";
+      outsidecave2 : base64_png "your import here";
+      lakeside : base64_png "your import here";
+      forest : base64_png "your import here";
+   }
+}
